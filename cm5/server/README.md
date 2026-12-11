@@ -5,6 +5,9 @@
 Headless/console Ubuntu Server 26.04.1 for ClockworkPi uConsole with Raspberry Pi CM5.
 No desktop, no GDM. It boots to a text console (multi-user.target).
 
+**[Download CM5 Server V1](https://github.com/zyliu-OU/uconsole/releases/tag/cm5-server-v1)** — `uconsole-ubuntu-26.04.1-CM5-server.img.xz`
+(SHA256 `f980af6f7f9fc73bda16a3f50e070330fcd31a414949809d14275e6d1083d59f`).
+
 **Status: experimental. Built and validated offline only; not yet boot-tested on CM5 hardware.**
 
 ## What it is made from
@@ -96,4 +99,4 @@ Kernel source/licences: see the Public V1 release (`uconsole-CM5-public-V1-kerne
 and `tools/licences/`. Offline validation reports from the build are in `validation/`;
 the hardware checklist is [HARDWARE-CHECKLIST.md](HARDWARE-CHECKLIST.md).
 
-The built image is not stored in git (6 GiB); this directory holds the build tooling.
+The image is published as a release asset, not stored in git; this directory holds the build tooling.
