@@ -1,0 +1,68 @@
+#!/bin/bash
+# uConsole CM5 Ubuntu Server: recoverable first administrator setup on tty1.
+# Derived from the CM5 desktop Public V1 flow; no GNOME/GDM handling.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 077
+state=/var/lib/uconsole
+install -d -m 0700 "$state"
+exec 9>"$state/setup.lock"
+flock -n 9 || exit 1
+[[ ! -f $state/setup-complete ]] || exit 0
+printf '\nWelcome to Ubuntu Server for ClockworkPi uConsole CM5\n'
+printf 'Create your administrator account. No preset username or password.\n'
+
+# Persist the chosen name BEFORE useradd. A reboot in any later step resumes
+# only this setup-owned account; arbitrary existing accounts are never adopted.
+if [[ -f $state/pending-user ]]; then
+    read -r name < "$state/pending-user"
+    [[ $name =~ ^[a-z][a-z0-9_-]{0,30}$ ]] || exit 1
+    printf 'Resuming account setup for %s.\n' "$name"
+else
+    while true; do
+        read -r -p 'Username: ' name
+        if [[ ! $name =~ ^[a-z][a-z0-9_-]{0,30}$ ]] || getent passwd "$name" >/dev/null; then
+            printf 'Choose an unused name: lowercase letters, numbers, underscore or hyphen.\n'
+            continue
+        fi
+        printf '%s\n' "$name" > "$state/pending-user.new"
+        sync -f "$state/pending-user.new"
+        mv "$state/pending-user.new" "$state/pending-user"
+        sync -f "$state"
+        break
+    done
+fi
+if ! getent passwd "$name" >/dev/null; then
+    useradd -m -s /bin/bash -c 'uConsole administrator' "$name"
+fi
+uid=$(id -u "$name")
+[[ $uid -ge 1000 && $uid -lt 65534 ]] || exit 1
+[[ $(getent passwd "$name" | cut -d: -f6) == "/home/$name" ]] || exit 1
+# useradd may have committed passwd before creating the home. Complete it.
+if [[ ! -d /home/$name ]]; then
+    install -d -m 0750 -o "$name" -g "$(id -gn "$name")" "/home/$name"
+    cp -a /etc/skel/. "/home/$name/"
+    chown -R "$name:$(id -gn "$name")" "/home/$name"
+fi
+usermod -s /bin/bash "$name"
+for group in sudo adm dialout video audio plugdev render input netdev bluetooth; do
+    if getent group "$group" >/dev/null; then usermod -aG "$group" "$name"; fi
+done
+until passwd "$name"; do printf 'Password setup did not finish. Please retry.\n'; done
+[[ $(passwd -S "$name" | awk '{print $2}') == P ]] || exit 1
+id -nG "$name" | tr ' ' '\n' | grep -qx sudo
+passwd -l root
+sync -f /etc/shadow
+sync -f /etc/passwd
+printf '%s\n' "$name" > "$state/setup-complete.new"
+sync -f "$state/setup-complete.new"
+mv "$state/setup-complete.new" "$state/setup-complete"
+sync -f "$state"
+rm -f "$state/pending-user"
+printf '\nSetup complete. Log in on this console as %s.\n' "$name"
+printf 'Connect Wi-Fi with:  sudo nmtui   (or: nmcli device wifi connect SSID --ask)\n'
+printf 'SSH is enabled; this device'\''s host key fingerprints:\n'
+for key in /etc/ssh/ssh_host_*_key.pub; do
+    [[ -f $key ]] && ssh-keygen -lf "$key" || true
+done
+printf '\n'

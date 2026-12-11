@@ -1,0 +1,13 @@
+[Unit]
+Description=Expand uConsole root partition and filesystem to card capacity
+After=local-fs.target
+Before=uconsole-firstboot.service
+ConditionPathExists=!/var/lib/uconsole/expanded-root
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/uconsole-expand-root
+TimeoutStartSec=infinity
+
+[Install]
+WantedBy=multi-user.target

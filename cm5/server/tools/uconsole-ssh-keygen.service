@@ -1,0 +1,14 @@
+[Unit]
+Description=Generate device-unique SSH host keys on first boot
+DefaultDependencies=no
+After=local-fs.target
+Before=ssh.service ssh.socket sshd-keygen.service
+ConditionPathExists=!/etc/ssh/ssh_host_ed25519_key
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ssh-keygen -A
+ExecStartPost=/usr/bin/sync -f /etc/ssh
+
+[Install]
+WantedBy=multi-user.target ssh.service ssh.socket

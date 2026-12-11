@@ -2,6 +2,8 @@
 
 [Back to editions](../README.md)
 
+> **Server edition (experimental):** a headless Ubuntu Server 26.04.1 build for CM5 is in [`server/`](server/README.md). Built and validated offline; not yet boot-tested on hardware.
+
 **[Download CM5 Public V1](https://github.com/zyliu-OU/uconsole/releases/tag/cm5-public-v1)** — published as an experimental pre-release. Packaging and uploaded asset hashes were verified. Fresh SD-card CM5 hardware testing remains pending.
 
 ## Included support

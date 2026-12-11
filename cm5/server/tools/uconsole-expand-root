@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+state=/var/lib/uconsole
+mkdir -p "$state"
+[[ ! -e $state/expanded-root ]] || exit 0
+rootdev=$(findmnt -n -o SOURCE /)
+rootdev=$(readlink -f "$rootdev")
+[[ $(lsblk -dn -o TYPE "$rootdev") == part ]] || exit 1
+parent=$(lsblk -n -o PKNAME "$rootdev" | head -n1)
+part=$(cat "/sys/class/block/${rootdev##*/}/partition")
+[[ $part == 2 && -b /dev/$parent ]] || exit 1
+# growpart rc=1 means NOCHANGE. Reject failures rather than marking completion.
+if ! output=$(growpart "/dev/$parent" "$part" 2>&1); then
+    [[ $output == *NOCHANGE:* ]] || { printf '%s\n' "$output" >&2; exit 1; }
+fi
+resize2fs "$rootdev"
+touch "$state/expanded-root"
+sync -f "$state"

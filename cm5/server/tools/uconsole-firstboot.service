@@ -1,0 +1,22 @@
+[Unit]
+Description=Recoverable initial uConsole CM5 administrator setup
+After=local-fs.target systemd-user-sessions.service console-setup.service uconsole-ssh-keygen.service
+Before=getty@tty1.service
+ConditionPathExists=!/var/lib/uconsole/setup-complete
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/uconsole-firstboot
+ExecStartPost=/usr/bin/systemctl --no-block start getty@tty1.service
+StandardInput=tty-force
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TimeoutStartSec=infinity
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

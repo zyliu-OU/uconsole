@@ -1,0 +1,56 @@
+[
+  {
+    "manifest": "linux-firmware-broadcom-wireless.md5sums",
+    "path": "usr/lib/firmware/brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.txt.zst",
+    "checked_path": "usr/lib/firmware/brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.txt.zst.distrib",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "linux-firmware-broadcom-wireless.md5sums",
+    "path": "usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.txt.zst",
+    "checked_path": "usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.txt.zst.distrib",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "linux-firmware-broadcom-wireless.md5sums",
+    "path": "usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-model-b.txt.zst",
+    "checked_path": "usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-model-b.txt.zst.distrib",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "linux-firmware-broadcom-wireless.md5sums",
+    "path": "usr/lib/firmware/cypress/cyfmac43430-sdio.bin.zst",
+    "checked_path": "usr/lib/firmware/cypress/cyfmac43430-sdio.bin.zst.distrib",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "linux-firmware-broadcom-wireless.md5sums",
+    "path": "usr/lib/firmware/cypress/cyfmac43430-sdio.clm_blob.zst",
+    "checked_path": "usr/lib/firmware/cypress/cyfmac43430-sdio.clm_blob.zst.distrib",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "linux-firmware-broadcom-wireless.md5sums",
+    "path": "usr/lib/firmware/cypress/cyfmac43455-sdio.bin.zst",
+    "checked_path": "usr/lib/firmware/cypress/cyfmac43455-sdio.bin.zst.distrib",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "linux-firmware-broadcom-wireless.md5sums",
+    "path": "usr/lib/firmware/cypress/cyfmac43455-sdio.clm_blob.zst",
+    "checked_path": "usr/lib/firmware/cypress/cyfmac43455-sdio.clm_blob.zst.distrib",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "vim-tiny.md5sums",
+    "path": "usr/share/vim/vim91/doc/help.txt",
+    "checked_path": "usr/share/vim/vim91/doc/help.txt.vim-tiny",
+    "checksum_matches": true
+  },
+  {
+    "manifest": "vim-tiny.md5sums",
+    "path": "usr/share/vim/vim91/doc/tags",
+    "checked_path": "usr/share/vim/vim91/doc/tags.vim-tiny",
+    "checksum_matches": true
+  }
+]

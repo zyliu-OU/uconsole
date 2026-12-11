@@ -1,0 +1,5 @@
+linux-upstream (7.1.4-g03e554ccf851-2) trixie; urgency=low
+
+  * Custom built Linux kernel.
+
+ -- rex <rex@clockworkpi>  Sun, 26 Jul 2026 00:21:56 -0400

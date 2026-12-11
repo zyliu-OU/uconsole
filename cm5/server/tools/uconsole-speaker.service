@@ -1,0 +1,11 @@
+[Unit]
+Description=Enable uConsole speaker amplifier
+After=systemd-udev-trigger.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pinctrl set 11 op dh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
